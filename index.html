@@ -1,1 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dev Playbook · Git & GitHub</title>
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0b0d15;
+            color: #e8edf5;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.5rem;
+        }
+        .bg-deep {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(circle at 30% 20%, #1a1f38, #0b0d15 80%);
+        }
+        .bg-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.10;
+            z-index: 0;
+            animation: floatGlow 22s ease-in-out infinite;
+        }
+        .glow-1 {
+            background: #6c5ce7;
+            width: 600px;
+            height: 600px;
+            top: -200px;
+            left: -200px;
+        }
+        .glow-2 {
+            background: #00b894;
+            width: 500px;
+            height: 500px;
+            bottom: -200px;
+            right: -200px;
+            animation-delay: -7s;
+        }
+        .glow-3 {
+            background: #fdcb6e;
+            width: 400px;
+            height: 400px;
+            top: 50%;
+            left: 60%;
+            animation-delay: -14s;
+        }
+        @keyframes floatGlow {
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(60px, -50px) scale(1.1);
+            }
+            66% {
+                transform: translate(-40px, 60px) scale(0.9);
+            }
+        }
 
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.10);
+        }
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.2rem 1rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            background: rgba(108, 92, 231, 0.12);
+            border: 1px solid rgba(108, 92, 231, 0.15);
+            color: #b8a5f0;
+        }
+        .badge i {
+            color: #6c5ce7;
+        }
+        .badge-green {
+            background: rgba(0, 184, 148, 0.12);
+            border-color: rgba(0, 184, 148, 0.15);
+            color: #55efc4;
+        }
+        .badge-green i {
+            color: #00b894;
+        }
+        .badge-gold {
+            background: rgba(253, 203, 110, 0.12);
+            border-color: rgba(253, 203, 110, 0.15);
+            color: #f9ca24;
+        }
+        .badge-gold i {
+            color: #fdcb6e;
+        }
+
+        .playbook-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 0.75rem;
+        }
+        .playbook-item {
+            padding: 0.8rem 1.2rem;
+            border-radius: 0.75rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.25s ease;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.65);
+            text-decoration: none;
+        }
+        .playbook-item:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(108, 92, 231, 0.25);
+            color: #fff;
+            transform: translateX(4px);
+        }
+        .playbook-item .num {
+            font-weight: 700;
+            color: #6c5ce7;
+            font-size: 0.75rem;
+            min-width: 28px;
+        }
+        .playbook-item .icon {
+            opacity: 0.4;
+            font-size: 0.7rem;
+            margin-left: auto;
+            transition: opacity 0.2s;
+        }
+        .playbook-item:hover .icon {
+            opacity: 0.8;
+        }
+        .playbook-section-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: rgba(255, 255, 255, 0.25);
+            margin: 1.2rem 0 0.5rem 0;
+            padding-left: 0.2rem;
+        }
+
+        .text-light {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 1rem;
+            }
+            .playbook-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* landing header animation */
+        .hero-glow {
+            text-shadow: 0 0 40px rgba(108, 92, 231, 0.15);
+        }
+        .page-count {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.20);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 0.2rem 0.8rem;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-deep"></div>
+    <div class="bg-glow glow-1"></div>
+    <div class="bg-glow glow-2"></div>
+    <div class="bg-glow glow-3"></div>
+
+    <!-- ===== LANDING PAGE ===== -->
+    <div class="max-w-5xl w-full relative z-10">
+
+        <!-- header -->
+        <div class="text-center space-y-4 mb-8">
+            <div class="flex justify-center gap-3 flex-wrap">
+                <span class="badge"><i class="fas fa-book-open"></i> Playbook</span>
+                <span class="badge badge-green"><i class="fas fa-code"></i> Dev Reference</span>
+                <span class="badge badge-gold"><i class="fas fa-layer-group"></i> <span id="totalPages">0</span> pages</span>
+            </div>
+            <h1 class="text-5xl md:text-7xl font-black leading-tight text-white hero-glow">
+                Dev <br />
+                <span class="text-indigo-300">Playbook</span>
+            </h1>
+            <p class="text-white/50 text-lg max-w-2xl mx-auto">Curated technical references · interview prep · quick lookup</p>
+        </div>
+
+        <!-- playbook cards -->
+        <div class="glass-card p-6 md:p-8" id="playbookContainer">
+            <!-- dynamically rendered via JS -->
+            <div id="playbookContent"></div>
+        </div>
+
+        <!-- footer -->
+        <div class="text-center text-white/20 text-sm mt-6 flex items-center justify-center gap-4 flex-wrap">
+            <span><i class="fas fa-code-branch mr-1"></i> click any card to open</span>
+            <span>·</span>
+            <span>add new pages via <span class="code-inline" style="background:rgba(255,255,255,0.04);padding:0.1rem 0.5rem;border-radius:4px;font-family:monospace;font-size:0.7rem;">playbooks.json</span></span>
+        </div>
+    </div>
+
+    <!-- ============ JAVASCRIPT ============ -->
+    <script>
+        // ============================================================
+        //  PLAYBOOK CONFIGURATION – add new entries here
+        //  Each entry: { id, title, description, icon, url, tags }
+        // ============================================================
+        const PLAYBOOKS = [{
+            id: 'git-github',
+            title: 'Git & GitHub',
+            description: '20 core interview questions · branching, commands, conflict resolution, best practices',
+            icon: 'fa-brands fa-git-alt',
+            url: 'playbooks/gitandgithub.html',
+            tags: ['git', 'github', 'interview']
+        }, {
+            id: 'javascript',
+            title: 'JavaScript Deep Dive',
+            description: 'Closures, promises, event loop, this, prototypes, ES6+ and common interview questions',
+            icon: 'fa-brands fa-js',
+            url: 'playbooks/javascript.html',
+            tags: ['javascript', 'frontend', 'interview']
+        }, {
+            id: 'react',
+            title: 'React Playbook',
+            description: 'Hooks, state management, lifecycle, performance, patterns, and common interview topics',
+            icon: 'fa-brands fa-react',
+            url: 'playbooks/react.html',
+            tags: ['react', 'frontend', 'interview']
+        }, {
+            id: 'python',
+            title: 'Python Essentials',
+            description: 'Data structures, OOP, decorators, generators, context managers, and coding patterns',
+            icon: 'fa-brands fa-python',
+            url: 'playbooks/python.html',
+            tags: ['python', 'backend', 'interview']
+        }, {
+            id: 'system-design',
+            title: 'System Design Basics',
+            description: 'Scalability, databases, caching, load balancing, microservices, and design patterns',
+            icon: 'fas fa-sitemap',
+            url: 'playbooks/system-design.html',
+            tags: ['system-design', 'architecture', 'interview']
+        }, {
+            id: 'docker-kubernetes',
+            title: 'Docker & Kubernetes',
+            description: 'Containers, orchestration, pods, services, ingress, and cloud-native patterns',
+            icon: 'fa-brands fa-docker',
+            url: 'playbooks/docker-k8s.html',
+            tags: ['docker', 'kubernetes', 'devops']
+        }];
+
+        // ============================================================
+        //  RENDER
+        // ============================================================
+        function renderPlaybooks() {
+            const container = document.getElementById('playbookContent');
+            const totalPages = document.getElementById('totalPages');
+
+            // Update page count
+            totalPages.textContent = PLAYBOOKS.length;
+
+            // Group by category (simple: all in one list with a small separator)
+            let html = '';
+
+            // All playbooks in a grid
+            html += `<div class="playbook-grid">`;
+            PLAYBOOKS.forEach((pb, index) => {
+                const num = String(index + 1).padStart(2, '0');
+                // determine icon class
+                let iconHtml = `<i class="${pb.icon}"></i>`;
+                // if it's a fa-brands, use that, else use fas
+                if (pb.icon.startsWith('fa-brands')) {
+                    iconHtml = `<i class="${pb.icon}"></i>`;
+                } else if (pb.icon.startsWith('fas')) {
+                    iconHtml = `<i class="${pb.icon}"></i>`;
+                } else {
+                    iconHtml = `<i class="fas fa-book"></i>`;
+                }
+
+                html += `
+                        <a href="${pb.url}" class="playbook-item" data-id="${pb.id}">
+                            <span class="num">${num}</span>
+                            <span style="font-size:1.1rem;opacity:0.7;">${iconHtml}</span>
+                            <span style="flex:1;">
+                                <strong style="color:rgba(255,255,255,0.9);">${pb.title}</strong>
+                                <span style="display:block;font-size:0.7rem;color:rgba(255,255,255,0.35);margin-top:0.1rem;">${pb.description}</span>
+                            </span>
+                            <span class="icon"><i class="fas fa-arrow-right"></i></span>
+                        </a>
+                    `;
+            });
+            html += `</div>`;
+
+            // Add tags info
+            html += `
+                    <div style="margin-top:1.2rem;padding-top:0.8rem;border-top:1px solid rgba(255,255,255,0.04);">
+                        <div style="display:flex;flex-wrap:wrap;gap:0.4rem;justify-content:center;">
+                            ${PLAYBOOKS.flatMap(pb => pb.tags || []).filter((v,i,a) => a.indexOf(v) === i).map(tag => 
+                                `<span style="font-size:0.6rem;text-transform:uppercase;letter-spacing:0.05em;background:rgba(255,255,255,0.03);padding:0.15rem 0.7rem;border-radius:12px;border:1px solid rgba(255,255,255,0.04);color:rgba(255,255,255,0.25);">${tag}</span>`
+                            ).join('')}
+                        </div>
+                    </div>
+                `;
+
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        //  INIT
+        // ============================================================
+        document.addEventListener('DOMContentLoaded', renderPlaybooks);
+
+        // expose for console debugging
+        window.__PLAYBOOKS = PLAYBOOKS;
+    </script>
+
+</body>
+</html>
